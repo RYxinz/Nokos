@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>NOKOS BY BRAMZ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;font-family:Segoe UI,Arial}
+body{margin:0;background:#040c1f;color:#fff}
+.container{max-width:430px;margin:auto}
+
+/* Banner */
+.banner{
+  margin:14px;
+  border-radius:18px;
+  overflow:hidden;
+  outline:2px solid #1e5cff;
+  box-shadow:0 0 16px #1e5cff55;
+}
+.banner video{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+
+/* Header */
+.header{text-align:center;padding:8px}
+.header h2{margin:0}
+.header p{margin:4px 0 0;font-size:12px;opacity:.7}
+
+/* Section */
+.section{padding:14px}
+.title{font-size:13px;color:#6fa3ff;margin-bottom:10px}
+
+/* Button */
+.btn{
+  width:100%;
+  background:#0a2352;
+  border:1px solid #1e5cff;
+  border-radius:14px;
+  padding:14px;
+  margin-bottom:12px;
+  color:#fff;
+  text-align:left;
+  cursor:pointer;
+}
+.btn:hover{background:#103577}
+.btn span{display:block;font-size:11px;opacity:.7;margin-top:4px}
+
+/* Anime dashboard */
+#animePage{display:none}
+.list button{
+  width:100%;
+  background:#081c3f;
+  border:none;
+  border-bottom:1px solid #1e5cff55;
+  padding:13px;
+  color:#fff;
+  text-align:left;
+  cursor:pointer;
+}
+.list button:hover{background:#0d2f6d}
+.story{
+  padding:14px;
+  font-size:13px;
+  line-height:1.6;
+  color:#dbe6ff;
+}
+.back{
+  margin:14px;
+  background:#1e5cff;
+  text-align:center;
+  padding:12px;
+  border-radius:12px;
+  cursor:pointer;
+}
+
+/* Footer */
+.footer{text-align:center;font-size:11px;opacity:.4;margin:16px 0}
+
+/* Aktifkan Sound Button */
+.soundBtn{
+  width:100%;
+  background:#1e5cff;
+  border:none;
+  border-radius:14px;
+  padding:12px;
+  margin-bottom:14px;
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+}
+.soundBtn:hover{background:#3a7eff}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ================= DASHBOARD UTAMA ================= -->
+<div id="home">
+
+  <div class="banner">
+    <video id="dashVideo" autoplay loop muted playsinline>
+      <source src="https://RYxinz.github.io/video-bug/loading.mp4">
+    </video>
+  </div>
+
+  <button class="soundBtn" onclick="enableDashSound()">Aktifkan Sound Dashboard</button>
+
+  <div class="header">
+    <h2>NOKOS BY BRAMZ</h2>
+    <p>Modern Panel</p>
+  </div>
+
+  <div class="section">
+    <div class="title">MENU NOKOS</div>
+
+    <button class="btn" onclick="order('Venezuela','2K - 4K')">🇻🇪 Venezuela <span>2K – 4K</span></button>
+    <button class="btn" onclick="order('Nepal','2K - 3K')">🇳🇵 Nepal <span>2K – 3K</span></button>
+    <button class="btn" onclick="order('Guinea','2K ONLY')">🇬🇳 Guinea <span>2K ONLY</span></button>
+    <button class="btn" onclick="order('Kirgistan','2K - 4K')">🇰🇬 Kirgistan <span>2K – 4K</span></button>
+
+    <button class="btn" onclick="openAnime()">
+      ☠️ Kisah Kematian Anime <span>Buka dashboard anime</span>
+    </button>
+  </div>
+
+</div>
+
+<!-- ================= DASHBOARD ANIME ================= -->
+<div id="animePage">
+
+  <div class="banner">
+    <video id="animeVideo" loop playsinline>
+      <source src="https://RYxinz.github.io/video-bug/loading.mp4">
+    </video>
+  </div>
+
+  <div class="section">
+    <div class="title">LIST KEMATIAN ANIME</div>
+
+    <div class="list">
+      <button onclick="story('Itachi Uchiha','Ia memilih mati agar perang berakhir. Senyumnya adalah pengorbanan.')">
+        ☠️ Itachi Uchiha
+      </button>
+      <button onclick="story('Jiraiya','Dalam darah dan luka, ia percaya muridnya akan menyelamatkan dunia.')">
+        ☠️ Jiraiya
+      </button>
+      <button onclick="story('Portgas D. Ace','Ia mati dengan senyum, melindungi adiknya tanpa ragu.')">
+        ☠️ Portgas D. Ace
+      </button>
+      <button onclick="story('L','Ia kalah bukan karena bodoh, tapi karena terlalu percaya.')">
+        ☠️ L (Death Note)
+      </button>
+    </div>
+
+    <div class="story" id="storyBox">
+      Pilih kisah di atas.
+    </div>
+  </div>
+
+  <div class="back" onclick="closeAnime()">⬅ Kembali ke Menu</div>
+
+</div>
+
+<div class="footer">© NOKOS BY BRAMZ</div>
+</div>
+
+<script>
+const admin="628983716868";
+let dashSoundEnabled=false;
+let animeSoundEnabled=false;
+
+const dashVid=document.getElementById("dashVideo");
+const animeVid=document.getElementById("animeVideo");
+
+function enableDashSound(){
+  dashVid.muted=false;
+  dashVid.play();
+  dashSoundEnabled=true;
+}
+
+// ===== ORDER NOKOS =====
+function order(n,h){
+  location.href=
+  "https://wa.me/"+admin+"?text="+
+  encodeURIComponent(`Order NOKOS\nNegara: ${n}\nHarga: ${h}`);
+}
+
+// ===== ANIME DASHBOARD =====
+function openAnime(){
+  // Dashboard utama mute
+  dashVid.muted=true;
+  dashVid.pause();
+  // Show anime page
+  document.getElementById("home").style.display="none";
+  document.getElementById("animePage").style.display="block";
+  // Anime video play + sound
+  if(!animeSoundEnabled){
+    animeVid.muted=false;
+    animeVid.play();
+    animeSoundEnabled=true;
+  }
+}
+
+function closeAnime(){
+  // Anime video mute
+  animeVid.pause();
+  animeVid.currentTime=0;
+  animeSoundEnabled=false;
+  // Show dashboard utama
+  document.getElementById("animePage").style.display="none";
+  document.getElementById("home").style.display="block";
+  // Dashboard utama sound restore jika sebelumnya aktif
+  if(dashSoundEnabled){
+    dashVid.muted=false;
+    dashVid.play();
+  }
+}
+
+// ===== ANIME STORY =====
+function story(j,c){
+  document.getElementById("storyBox").innerHTML=
+  `<b>${j}</b><br><br>${c}`;
+  // Play anime video if not playing
+  if(!animeSoundEnabled){
+    animeVid.muted=false;
+    animeVid.play();
+    animeSoundEnabled=true;
+  }
+}
+</script>
+
+</body>
+  </html>
